@@ -22,7 +22,7 @@ function info() {
     apiversion: "1",
     author: "",       // TODO: Your Battlesnake Username
     color: "#888888", // TODO: Choose color
-    head: "default",  // TODO: Choose head
+    head: "trans-rights-scarf",  // TODO: Choose head
     tail: "default",  // TODO: Choose tail
   };
 }
