@@ -1,22 +1,10 @@
-## What does this PR do?
-<!-- Short summary of the change and why it's needed -->
-
-## Related issue
-<!-- e.g. Closes #123 -->
-
-## Type of change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Refactor
-- [ ] Documentation
-
-## How was this tested?
-<!-- Steps to reproduce or tests you ran -->
-
+## Type of Change
+[Describe the type of change of this pull request]
+## Description
+[Describe the changes you've made in this pull request]
+## Related Issues
+[Include any related issues or feature requests that this pull request addresses]
 ## Screenshots
-<!-- If there are UI changes; otherwise delete this section -->
-
-## Checklist
-- [ ] I reviewed my own code
-- [ ] I added or updated tests
-- [ ] I updated the docs if needed
+[Include any relevant screenshots or images to help reviewers understand the changes]
+## Other Notes
+[Include any other notes or information that may be relevant to reviewers]
