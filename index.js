@@ -130,7 +130,32 @@ console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`,
   const nextMove = safeMoves[Math.floor(Math.random() * safeMoves.length)];
 
   // TODO: Step 4 - Move towards food instead of random, to regain health and survive longer
+  function getDistance(a,b){
+    Math.hypot(b,x - a,x, b,y - a,y );
+  }
   food = gameState.board.food;
+
+  if(food.length > 0){
+    let closerFood = food[0];
+    for (const i of food ){
+      if(getDistance(myHead, i)< getDistance(myHead, closerFood)){
+        closerFood = i;
+      }
+    }
+
+    if(closerFood.x < myHead.x && isMoveSafe.left){
+      nextMove = left;
+    }else if(closerFood.x >myHead.x && isMoveSafe.rigth){
+      nextMove = right;
+    }else if(closerFood.y < myHead.y && isMoveSafe.down){
+      nextMove = down;
+    }else if(closerFood.y > myHead.y && isMoveSafe.top ){
+      nextMove = up; 
+    }
+
+
+  }
+
 
   console.log(`MOVE ${gameState.turn}: ${nextMove}`)
   return { move: nextMove };
