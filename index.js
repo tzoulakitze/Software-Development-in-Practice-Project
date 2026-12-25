@@ -67,14 +67,57 @@ function move(gameState) {
   }
 
   // TODO: Step 1 - Prevent your Battlesnake from moving out of bounds
-  // boardWidth = gameState.board.width;
-  // boardHeight = gameState.board.height;
+  const boardWidth = gameState.board.width;
+  const boardHeight = gameState.board.height;
+
+  if(myHead.x === 0){
+    isMoveSafe.left = false;
+  }
+  if(myHead.x === boardWidth -1){
+    isMoveSafe.right = false;
+  }
+  if(myHead.y === 0){
+    isMoveSafe.down = false;
+  }
+  if(myHead.y === boardHeight -1 ){
+    isMoveSafe.up = false;
+  }
+// console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`, isMoveSafe);
 
   // TODO: Step 2 - Prevent your Battlesnake from colliding with itself
-  // myBody = gameState.you.body;
-
+  const myBody = gameState.you.body;
+ for (const cell of myBody){
+  if(cell.x === myHead.x -1 && cell.y === myHead.y)
+    isMoveSafe.left = false; 
+ 
+  if(cell.x === myHead.x +1 && cell.y === myHead.y){
+    isMoveSafe.right = false;
+  }
+  if(cell.x === myHead.x && cell.y === myHead.y -1 ){
+    isMoveSafe.down =false; 
+  }
+  if(cell.x === myHead.x && cell.y === myHead.y +1){
+    isMoveSafe.up = false;
+  }
+ }
   // TODO: Step 3 - Prevent your Battlesnake from colliding with other Battlesnakes
-  // opponents = gameState.board.snakes;
+  const opponents = gameState.board.snakes;
+  for (const snake of opponents){
+    for(const cell of snake.body){
+      if(cell.x ===  myHead.x -1 && cell.y === myHead.y){
+        isMoveSafe.left = false;
+      }
+      if(cell.x === myHead.x + 1 && cell.y === myHead.y){
+        isMoveSafe.right = false;
+      }
+      if(cell.x === myHead.x && cell.y === myHead.y + 1){
+        isMoveSafe.up = false;
+      }
+      if(cell.x === myHead.x && cell.y === myHead.y -1){
+        isMoveSafe.down = false;
+      }
+    }
+  }
 
   // Are there any safe moves left?
   const safeMoves = Object.keys(isMoveSafe).filter(key => isMoveSafe[key]);
@@ -84,10 +127,35 @@ function move(gameState) {
   }
 
   // Choose a random move from the safe moves
-  const nextMove = safeMoves[Math.floor(Math.random() * safeMoves.length)];
+  let nextMove = safeMoves[Math.floor(Math.random() * safeMoves.length)];
 
   // TODO: Step 4 - Move towards food instead of random, to regain health and survive longer
-  // food = gameState.board.food;
+  function getDistance(a,b){
+    return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+  }
+  const food = gameState.board.food;
+
+  if(food.length > 0){
+    let closerFood = food[0];
+    for (const i of food ){
+      if(getDistance(myHead, i)< getDistance(myHead, closerFood)){
+        closerFood = i;
+      }
+    }
+
+    if(closerFood.x < myHead.x && isMoveSafe.left){
+      nextMove = "left";
+    }else if(closerFood.x >myHead.x && isMoveSafe.right){
+      nextMove = "right";
+    }else if(closerFood.y < myHead.y && isMoveSafe.down){
+      nextMove = "down";
+    }else if(closerFood.y > myHead.y && isMoveSafe.up){
+      nextMove = "up"; 
+    }
+
+
+  }
+
 
   console.log(`MOVE ${gameState.turn}: ${nextMove}`)
   return { move: nextMove };
