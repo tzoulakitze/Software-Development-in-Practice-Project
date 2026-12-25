@@ -82,7 +82,7 @@ function move(gameState) {
   if(myHead.y === boardHeight -1 ){
     isMoveSafe.up = false;
   }
-console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`, isMoveSafe);
+// console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`, isMoveSafe);
 
   // TODO: Step 2 - Prevent your Battlesnake from colliding with itself
   const myBody = gameState.you.body;
@@ -127,13 +127,13 @@ console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`,
   }
 
   // Choose a random move from the safe moves
-  const nextMove = safeMoves[Math.floor(Math.random() * safeMoves.length)];
+  let nextMove = safeMoves[Math.floor(Math.random() * safeMoves.length)];
 
   // TODO: Step 4 - Move towards food instead of random, to regain health and survive longer
   function getDistance(a,b){
-    Math.hypot(b,x - a,x, b,y - a,y );
+    return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
   }
-  food = gameState.board.food;
+  const food = gameState.board.food;
 
   if(food.length > 0){
     let closerFood = food[0];
@@ -144,13 +144,13 @@ console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`,
     }
 
     if(closerFood.x < myHead.x && isMoveSafe.left){
-      nextMove = left;
-    }else if(closerFood.x >myHead.x && isMoveSafe.rigth){
-      nextMove = right;
+      nextMove = "left";
+    }else if(closerFood.x >myHead.x && isMoveSafe.right){
+      nextMove = "right";
     }else if(closerFood.y < myHead.y && isMoveSafe.down){
-      nextMove = down;
-    }else if(closerFood.y > myHead.y && isMoveSafe.top ){
-      nextMove = up; 
+      nextMove = "down";
+    }else if(closerFood.y > myHead.y && isMoveSafe.up){
+      nextMove = "up"; 
     }
 
 
