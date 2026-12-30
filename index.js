@@ -167,3 +167,26 @@ runServer({
   move: move,
   end: end
 });
+  // Head-to-head: avoid squares an equal or longer snake could also move into
+  const nextHeads = {
+    up: { x: myHead.x, y: myHead.y + 1 },
+    down: { x: myHead.x, y: myHead.y - 1 },
+    left: { x: myHead.x - 1, y: myHead.y },
+    right: { x: myHead.x + 1, y: myHead.y }
+  };
+
+  const dangerousSnakes = opponents.filter(snake =>
+    snake.id !== gameState.you.id && snake.body.length >= myBody.length
+  );
+
+  const availableMoves = Object.keys(isMoveSafe).filter(key => isMoveSafe[key]);
+  const riskyMoves = availableMoves.filter(direction =>
+    dangerousSnakes.some(snake => getDistance(snake.body[0], nextHeads[direction]) === 1)
+  );
+
+  // Only block risky moves if there is a better option left
+  if (riskyMoves.length < availableMoves.length) {
+    for (const direction of riskyMoves) {
+      isMoveSafe[direction] = false;
+    }
+  }
