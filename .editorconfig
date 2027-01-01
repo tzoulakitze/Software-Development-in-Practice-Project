@@ -1,0 +1,16 @@
+# root = true: don't look for other EditorConfig files in parent folders.
+root = true
+
+# [*]: apply these rules to every file.
+[*]
+# indent_style and indent_size: indent with 2 spaces, not tabs.
+indent_style = space
+indent_size = 2
+# charset: save text in the standard encoding, so Greek letters work too.
+charset = utf-8
+# trim_trailing_whitespace: remove useless spaces at the ends of lines.
+trim_trailing_whitespace = true
+# insert_final_newline: end each file with a newline.
+insert_final_newline = true
+# end_of_line = lf: use the same line endings on Windows and Mac.
+end_of_line = lf
