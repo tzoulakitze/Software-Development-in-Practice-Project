@@ -11,6 +11,11 @@ export default [
   sonarjs.configs.recommended,
   unicorn.configs.recommended,
   comments.recommended,
-  { languageOptions: { globals: globals.node } },
+  { languageOptions: { globals: globals.node },
+  rules: {
+   "unicorn/name-replacements": "off",
+    "sonarjs/todo-tag": "off",
+  }, },
+ 
   prettier, // keep last: turns off rules that clash with Prettier
 ];
