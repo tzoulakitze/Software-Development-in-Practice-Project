@@ -23,7 +23,7 @@ function info() {
     author: "Slime",       // TODO: Your Battlesnake Username
     color: "#ff20f4", // TODO: Choose color
     head: "trans-rights-scarf",  // TODO: Choose head
-    tail: "bonhomme",  // TODO: Choose tail
+    tail: "weight",  // TODO: Choose tail
   };
 }
 
@@ -70,50 +70,50 @@ function move(gameState) {
   const boardWidth = gameState.board.width;
   const boardHeight = gameState.board.height;
 
-  if(myHead.x === 0){
+  if (myHead.x === 0) {
     isMoveSafe.left = false;
   }
-  if(myHead.x === boardWidth -1){
+  if (myHead.x === boardWidth - 1) {
     isMoveSafe.right = false;
   }
-  if(myHead.y === 0){
+  if (myHead.y === 0) {
     isMoveSafe.down = false;
   }
-  if(myHead.y === boardHeight -1 ){
+  if (myHead.y === boardHeight - 1) {
     isMoveSafe.up = false;
   }
-// console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`, isMoveSafe);
+  // console.log(`Turn ${gameState.turn} | Head: (${myHead.x}, ${myHead.y}) | Safe:`, isMoveSafe);
 
   // TODO: Step 2 - Prevent your Battlesnake from colliding with itself
   const myBody = gameState.you.body;
- for (const cell of myBody){
-  if(cell.x === myHead.x -1 && cell.y === myHead.y)
-    isMoveSafe.left = false; 
- 
-  if(cell.x === myHead.x +1 && cell.y === myHead.y){
-    isMoveSafe.right = false;
+  for (const cell of myBody) {
+    if (cell.x === myHead.x - 1 && cell.y === myHead.y)
+      isMoveSafe.left = false;
+
+    if (cell.x === myHead.x + 1 && cell.y === myHead.y) {
+      isMoveSafe.right = false;
+    }
+    if (cell.x === myHead.x && cell.y === myHead.y - 1) {
+      isMoveSafe.down = false;
+    }
+    if (cell.x === myHead.x && cell.y === myHead.y + 1) {
+      isMoveSafe.up = false;
+    }
   }
-  if(cell.x === myHead.x && cell.y === myHead.y -1 ){
-    isMoveSafe.down =false; 
-  }
-  if(cell.x === myHead.x && cell.y === myHead.y +1){
-    isMoveSafe.up = false;
-  }
- }
   // TODO: Step 3 - Prevent your Battlesnake from colliding with other Battlesnakes
   const opponents = gameState.board.snakes;
-  for (const snake of opponents){
-    for(const cell of snake.body){
-      if(cell.x ===  myHead.x -1 && cell.y === myHead.y){
+  for (const snake of opponents) {
+    for (const cell of snake.body) {
+      if (cell.x === myHead.x - 1 && cell.y === myHead.y) {
         isMoveSafe.left = false;
       }
-      if(cell.x === myHead.x + 1 && cell.y === myHead.y){
+      if (cell.x === myHead.x + 1 && cell.y === myHead.y) {
         isMoveSafe.right = false;
       }
-      if(cell.x === myHead.x && cell.y === myHead.y + 1){
+      if (cell.x === myHead.x && cell.y === myHead.y + 1) {
         isMoveSafe.up = false;
       }
-      if(cell.x === myHead.x && cell.y === myHead.y -1){
+      if (cell.x === myHead.x && cell.y === myHead.y - 1) {
         isMoveSafe.down = false;
       }
     }
@@ -130,29 +130,77 @@ function move(gameState) {
   let nextMove = safeMoves[Math.floor(Math.random() * safeMoves.length)];
 
   // TODO: Step 4 - Move towards food instead of random, to regain health and survive longer
-  function getDistance(a,b){
+  function getDistance(a, b) {
     return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
   }
   const food = gameState.board.food;
 
-  if(food.length > 0){
+
+
+  // Head-to-head: avoid squares an equal or longer snake could also move into
+  const nextHeads = {
+    up: { x: myHead.x, y: myHead.y + 1 },
+    down: { x: myHead.x, y: myHead.y - 1 },
+    left: { x: myHead.x - 1, y: myHead.y },
+    right: { x: myHead.x + 1, y: myHead.y }
+  };
+
+  const dangerousSnakes = opponents.filter(snake =>
+    snake.id !== gameState.you.id && snake.body.length >= myBody.length
+  );
+
+  const availableMoves = Object.keys(isMoveSafe).filter(key => isMoveSafe[key]);
+  const riskyMoves = availableMoves.filter(direction =>
+    dangerousSnakes.some(snake => getDistance(snake.body[0], nextHeads[direction]) === 1)
+  );
+
+  // Only block risky moves if there is a better option left
+  if (riskyMoves.length < availableMoves.length) {
+    for (const direction of riskyMoves) {
+      isMoveSafe[direction] = false;
+    }
+  }
+
+  if (food.length > 0) {
     let closerFood = food[0];
-    for (const i of food ){
-      if(getDistance(myHead, i)< getDistance(myHead, closerFood)){
+    for (const i of food) {
+      if (getDistance(myHead, i) < getDistance(myHead, closerFood)) {
         closerFood = i;
       }
     }
 
-    if(closerFood.x < myHead.x && isMoveSafe.left){
+    if (closerFood.x < myHead.x && isMoveSafe.left) {
       nextMove = "left";
-    }else if(closerFood.x >myHead.x && isMoveSafe.right){
-      nextMove = "right";
-    }else if(closerFood.y < myHead.y && isMoveSafe.down){
+    } else if (closerFood.x > myHead.x && isMoveSafe.right) {
+      nextMove = "right" ;
+    } else if (closerFood.y < myHead.y && isMoveSafe.down) {
       nextMove = "down";
-    }else if(closerFood.y > myHead.y && isMoveSafe.up){
-      nextMove = "up"; 
+    } else if (closerFood.y > myHead.y && isMoveSafe.up) {
+      nextMove = "up";
     }
+    // Head-to-head: avoid squares an equal or longer snake could also move into
+    const nextHeads = {
+      up: { x: myHead.x, y: myHead.y + 1 },
+      down: { x: myHead.x, y: myHead.y - 1 },
+      left: { x: myHead.x - 1, y: myHead.y },
+      right: { x: myHead.x + 1, y: myHead.y }
+    };
 
+    const dangerousSnakes = opponents.filter(snake =>
+      snake.id !== gameState.you.id && snake.body.length >= myBody.length
+    );
+
+    const availableMoves = Object.keys(isMoveSafe).filter(key => isMoveSafe[key]);
+    const riskyMoves = availableMoves.filter(direction =>
+      dangerousSnakes.some(snake => getDistance(snake.body[0], nextHeads[direction]) === 1)
+    );
+
+    // Only block risky moves if there is a better option left
+    if (riskyMoves.length < availableMoves.length) {
+      for (const direction of riskyMoves) {
+        isMoveSafe[direction] = false;
+      }
+    }
 
   }
 
@@ -167,3 +215,4 @@ runServer({
   move: move,
   end: end
 });
+
