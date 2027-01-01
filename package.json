@@ -11,6 +11,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "repository": {
     "type": "git",
@@ -22,5 +24,12 @@
   },
   "devDependencies": {
     "prettier": "3.10.3"
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "globals": "^17.15.1"
   }
 }
